@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-trained Model Decision Matrix | Prashant</title>
+<meta name="description" content="A decision matrix comparing eight pre-trained models across NLP, generative AI, vision and tabular data by size, accuracy, speed and explainability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.matrix-wrap{margin:28px 0 8px;overflow-x:auto}
+table.matrix{border-collapse:collapse;width:100%;min-width:900px;font-size:14px;background:#fff}
+.matrix th,.matrix td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+.matrix thead th{background:var(--accent-soft);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.matrix tbody th{font-weight:750;white-space:nowrap}
+.matrix td.dom{font-weight:800;color:var(--accent);background:var(--bg);width:90px}
+.matrix .sm{color:var(--muted);font-size:13px;margin-top:6px;line-height:1.4}
+.matrix .sm2{font-size:13px;color:var(--ink);line-height:1.4}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.pill.g{background:#dff3e5;color:#14602c}.pill.y{background:#fdf1cf;color:#7a5a00}.pill.r{background:#fbe0de;color:#8f2118}
+.key{font-size:13px;color:var(--muted);margin-top:12px;max-width:none}
+.recs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.rec{background:var(--bg);border-radius:10px;padding:18px 20px}
+.rec h3{font-size:16px;margin-bottom:8px}.rec p{font-size:15px;color:var(--muted);margin:0 0 8px}
+@media(max-width:760px){.recs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="../index.html">Prashant</a>
+  <ul><li><a href="../index.html#about">About</a></li><li><a href="../index.html#value">Value</a></li><li><a href="../index.html#artifacts">Artifacts</a></li></ul>
+</div></nav>
+<div class="wrap">
+  <p class="crumb"><a href="../index.html#artifacts">&larr; All artifacts</a></p>
+  <div class="art-head">
+    <div class="kicker">Artifact &middot; AIML-501 Model Development</div>
+    <h1>Choosing a Pre-trained Model: A Decision Matrix</h1>
+    <p style="font-size:19px;color:var(--muted);max-width:760px">A decision matrix that compares eight pre-trained models across language, generative AI, vision and tabular data by size, accuracy, speed and explainability, with advice on which one to pick for each situation.</p>
+    <div class="facts"><span><b>Type:</b> Decision matrix</span><span><b>Course:</b> AIML-501 Model Development</span><span><b>Term:</b> Fall 2026</span></div>
+  </div>
+  <div class="actions" style="margin-top:28px">
+    <a class="btn primary" href="../assets/model-decision-matrix.png" download>Download matrix (PNG)</a>
+    <a class="btn" href="../assets/model-decision-matrix-explanation.pdf" target="_blank" rel="noopener">Read the explanation (PDF)</a>
+  </div>
+  <div id="matrix"><div class="matrix-wrap"><table class="matrix"><thead><tr><th>Domain</th><th>Model</th><th>Model size</th><th>Accuracy</th><th>Speed</th><th>Explainability</th><th>Best use and notes</th></tr></thead><tbody><tr><td class="dom" rowspan="2">NLP</td><th scope="row">BERT-base</th><td><span class="pill y">◆ Medium</span><div class="sm">110M parameters (about 440 MB at 32-bit)</div></td><td><span class="pill g">● High</span><div class="sm">Strong on language understanding tasks such as classification and question answering</div></td><td><span class="pill y">◆ Medium</span><div class="sm">Fast enough for most servers; slower on phones</div></td><td><span class="pill r">○ Low</span></td><td class="sm2">Good default for text classification when you can fine-tune. Not a text generator.</td></tr><tr><th scope="row">DistilBERT</th><td><span class="pill g">● Small</span><div class="sm">66M parameters (about 264 MB), 40% smaller than BERT</div></td><td><span class="pill y">◆ Medium</span><div class="sm">Keeps about 97% of BERT's language understanding</div></td><td><span class="pill g">● High</span><div class="sm">About 60% faster than BERT</div></td><td><span class="pill r">○ Low</span></td><td class="sm2">Best when latency or memory is limited and a small accuracy loss is acceptable.</td></tr><tr><td class="dom" rowspan="1">Generative AI</td><th scope="row">GPT-3 (GPT-class LLM)</th><td><span class="pill r">○ Large</span><div class="sm">175B parameters (about 350 GB at 16-bit)</div></td><td><span class="pill g">● High</span><div class="sm">Broad, flexible results from prompts alone, no fine-tuning needed</div></td><td><span class="pill r">○ Low</span><div class="sm">Slowest and most costly per request; used through an API</div></td><td><span class="pill r">○ Low</span></td><td class="sm2">Best for open-ended generation and tasks with little labeled data. Hard to explain and to host yourself.</td></tr><tr><td class="dom" rowspan="3">Vision</td><th scope="row">MobileNetV2</th><td><span class="pill g">● Small</span><div class="sm">3.4M parameters</div></td><td><span class="pill y">◆ Medium</span><div class="sm">72.0% top-1 on ImageNet</div></td><td><span class="pill g">● High</span><div class="sm">Fastest of the three, built for phones</div></td><td><span class="pill r">○ Low</span></td><td class="sm2">Best for on-device or real-time use where speed and battery matter.</td></tr><tr><th scope="row">EfficientNet-B0</th><td><span class="pill g">● Small</span><div class="sm">5.3M parameters</div></td><td><span class="pill g">● High</span><div class="sm">77.1% top-1 on ImageNet</div></td><td><span class="pill g">● High</span><div class="sm">Fast (0.39B FLOPs)</div></td><td><span class="pill r">○ Low</span></td><td class="sm2">Best balance of size and accuracy for most image classification projects.</td></tr><tr><th scope="row">EfficientNet-B7</th><td><span class="pill y">◆ Medium</span><div class="sm">66M parameters</div></td><td><span class="pill g">● High</span><div class="sm">84.3% top-1 on ImageNet</div></td><td><span class="pill r">○ Low</span><div class="sm">Slow (37B FLOPs), about 95x the compute of B0</div></td><td><span class="pill r">○ Low</span></td><td class="sm2">Best when accuracy matters most and there is a GPU and time to spare.</td></tr><tr><td class="dom" rowspan="2">Tabular</td><th scope="row">LightGBM</th><td><span class="pill g">● Small</span><div class="sm">Small; depends on the number of trees</div></td><td><span class="pill g">● High</span><div class="sm">Often top accuracy on tabular data</div></td><td><span class="pill g">● High</span><div class="sm">Very fast to train and to predict</div></td><td><span class="pill y">◆ Medium</span></td><td class="sm2">Best default for large structured datasets. Feature importance and SHAP help explain it.</td></tr><tr><th scope="row">Random Forest</th><td><span class="pill y">◆ Medium</span><div class="sm">Moderate; many full trees can use a lot of memory</div></td><td><span class="pill y">◆ Medium</span><div class="sm">Solid and hard to break, usually a bit below boosting</div></td><td><span class="pill y">◆ Medium</span><div class="sm">Fast to train in parallel, slower to predict with many trees</div></td><td><span class="pill y">◆ Medium</span></td><td class="sm2">Best as a strong, low-tuning baseline. Feature importance gives a simple explanation.</td></tr></tbody></table><p class="key"><span class="pill g">● Favorable</span> <span class="pill y">◆ Middle</span> <span class="pill r">○ Costly or weak</span> Color shows how good the result is for a decision maker (a small size is favorable). Ratings compare models within and across this list and are my own judgment based on the sources below.</p></div></div>
+
+  <h2 style="font-size:26px;margin:36px 0 4px">Recommendations by scenario</h2>
+  <div class="recs">
+    <div class="rec"><h3>Text and generative AI</h3><p><b>Classify or search text:</b> start with DistilBERT. Move up to BERT-base only if accuracy is not enough.</p><p><b>Write or summarize text:</b> use a GPT-class model through an API, and plan for cost, delay and weak explainability.</p></div>
+    <div class="rec"><h3>Computer vision</h3><p><b>Phone or real-time use:</b> MobileNetV2.</p><p><b>Most projects:</b> EfficientNet-B0.</p><p><b>Accuracy first, with a GPU:</b> EfficientNet-B7.</p></div>
+    <div class="rec"><h3>Tabular data</h3><p><b>First choice:</b> LightGBM, especially on large datasets.</p><p><b>Quick, low-tuning baseline:</b> Random Forest. Both give feature importance, so they are easier to explain than the deep models above.</p></div>
+  </div>
+  <div class="field"><h2>Introduction</h2><div>
+    <p>Choosing a pre-trained model is a trade-off. A bigger model is usually more accurate, but it is also slower, costs more to run and is harder to explain. In regulated or high-stakes settings, being able to explain a prediction can matter as much as accuracy. This matrix helps compare options in a clear and fair way before a team commits to one.</p>
+  </div></div>
+  <div class="field"><h2>Methodology</h2><div>
+    <p>I picked eight models from four areas: language (BERT-base, DistilBERT), generative AI (GPT-3), vision (MobileNetV2, EfficientNet-B0, EfficientNet-B7) and tabular data (LightGBM, Random Forest). For each one I collected the published number of parameters, benchmark accuracy and speed or compute figures from the original papers. Where a number is not published, such as speed on a specific device, I used a qualitative rating. The Low, Medium and High ratings are my own judgment and compare the models in this list. Explainability is rated from how easy it is to show why a prediction was made.</p>
+  </div></div>
+  <div class="field"><h2>Description</h2><div>
+    <p>The matrix shows model size, accuracy, speed and explainability for each model, with color-coded labels and a short note on the best use. A set of scenario recommendations then turns the table into practical advice for language, vision and tabular projects.</p>
+  </div></div>
+  <div class="field"><h2>Objective</h2><div>
+    <p>To make model selection easier and more transparent by comparing real pre-trained models on size, accuracy, speed and explainability, and to show that the best model depends on the situation and not only on the highest accuracy.</p>
+  </div></div>
+  <div class="field"><h2>Process</h2><div>
+    <ul><li>Chose models from different domains and sizes, so the trade-offs are easy to see inside each domain.</li><li>Collected size, accuracy and speed figures from the original papers.</li><li>Rated each model on four criteria and added explainability as a separate column.</li><li>Used colors and symbols (not color alone) to make the table readable and accessible.</li><li>Wrote scenario-based recommendations and a short explanation document.</li></ul>
+  </div></div>
+  <div class="field"><h2>Tools and Technologies Used</h2><div>
+    <p>Published research papers for the model data, HTML and CSS for the matrix, Playwright to export the PNG and PDF, and an AI assistant to help with research and drafting.</p>
+  </div></div>
+  <div class="field"><h2>Value Proposition</h2><div>
+    <p>This artifact shows that I can compare AI options with evidence and turn the results into a decision tool that non-experts can use. It can help a team choose a model without defaulting to the biggest or newest one.</p>
+  </div></div>
+  <div class="field"><h2>Unique Value</h2><div>
+    <p>My earlier artifacts explain how models work, what they cost to train and how they are validated. This one is about choosing between models. My security background adds a focus on explainability and risk, so the matrix treats being able to explain a prediction as a requirement and not as an extra.</p>
+  </div></div>
+  <div class="field"><h2>Relevance</h2><div>
+    <p>Teams rarely train models from scratch today. They pick a pre-trained one and adapt it, so model selection is one of the most common real decisions in AI work. Understanding the size, accuracy, speed and explainability trade-offs helps avoid models that are too slow, too costly or too hard to justify.</p>
+  </div></div>
+  <div class="field refs"><h2>References</h2><div>
+    <p>Breiman, L. (2001). Random forests. <i>Machine Learning, 45</i>(1), 5&ndash;32. https://doi.org/10.1023/A:1010933404324</p>
+    <p>Brown, T. B., et al. (2020). Language models are few-shot learners. <i>Advances in Neural Information Processing Systems, 33</i>, 1877&ndash;1901.</p>
+    <p>Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. <i>Proceedings of NAACL-HLT 2019</i>, 4171&ndash;4186.</p>
+    <p>Grinsztajn, L., Oyallon, E., &amp; Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? <i>Advances in Neural Information Processing Systems, 35</i>.</p>
+    <p>Ke, G., et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. <i>Advances in Neural Information Processing Systems, 30</i>.</p>
+    <p>Sandler, M., Howard, A., Zhu, M., Zhmoginov, A., &amp; Chen, L.-C. (2018). MobileNetV2: Inverted residuals and linear bottlenecks. <i>Proceedings of CVPR 2018</i>, 4510&ndash;4520.</p>
+    <p>Sanh, V., Debut, L., Chaumond, J., &amp; Wolf, T. (2019). DistilBERT, a distilled version of BERT: Smaller, faster, cheaper and lighter. <i>arXiv</i>. https://arxiv.org/abs/1910.01108</p>
+    <p>Tan, M., &amp; Le, Q. V. (2019). EfficientNet: Rethinking model scaling for convolutional neural networks. <i>Proceedings of ICML 2019</i>, 6105&ndash;6114.</p>
+  </div></div>
+</div>
+<footer><div class="wrap">Indiana Wesleyan University</div></footer>
+</body>
+</html>
